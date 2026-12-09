@@ -45,7 +45,7 @@
     // Tracking script version. Everything lives inline in this page, so there is no
     // separate asset to cache-bust: bump this when the logic changes (it shows in the
     // console) and the page itself is re-fetched on the next deploy.
-    var TRACKING_VERSION = '2026-11-05-retry';
+    var TRACKING_VERSION = '2026-12-09-source';
     // Total time the whole lookup (all attempts) may take before the conversion is sent without a value.
     var VALUE_TIMEOUT_MS = 12000;
     // Vagaro can take a few seconds to show a brand-new booking, so a lookup that comes
@@ -65,6 +65,16 @@
     function warnBeforeLeaving(event) {
       event.preventDefault();
       event.returnValue = ''; // older browsers need this to show the prompt
+    }
+
+    // Where the visitor came from (Google Ads, Facebook Ads, Organic, Referral, Direct),
+    // saved by datalayer.js on the landing pages. Only sent along to be logged in the
+    // admin; the API ignores anything it does not recognise. Empty when nothing was saved.
+    function sourceParam() {
+      try {
+        var saved = JSON.parse(localStorage.getItem('studio1308_traffic_source'));
+        return saved && saved.s ? '&source=' + encodeURIComponent(saved.s) : '';
+      } catch (e) { return ''; }
     }
 
     function fetchBookingValue(id, done) {
@@ -116,7 +126,7 @@
 
         // Plain GET with no custom headers, so the browser needs no CORS preflight.
         // cache:'no-store' makes sure a retry really reaches the server again.
-        fetch(BOOKING_VALUE_API + '?appointment_id=' + encodeURIComponent(id), { cache: 'no-store' })
+        fetch(BOOKING_VALUE_API + '?appointment_id=' + encodeURIComponent(id) + sourceParam(), { cache: 'no-store' })
           .then(function (res) { httpStatus = res.status; return res.ok ? res.json() : null; })
           .then(function (data) {
             if (finished) {
