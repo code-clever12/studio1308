@@ -2640,6 +2640,12 @@
       position: relative;
     }
 
+    /* Centre the photos instead of measuring each one: adaptiveHeight collapsed lazy images */
+    .gallery-lightbox-slider .slick-track {
+      display: flex;
+      align-items: center;
+    }
+
     .gallery-lightbox-slider .g-slide {
       padding: 0 6px;
     }
@@ -3794,15 +3800,11 @@
           $slider.append('<div class="g-slide"><img data-lazy="' + src + '" alt="' + alt + '"></div>');
         });
 
-        // The slide height is measured before the lazy image arrives, so measure again once it has.
-        $slider.on('lazyLoaded', function () { $slider.slick('setPosition'); });
-
         $slider.slick({
           arrows: true,
           dots: false,
           infinite: true,
           speed: 400,
-          adaptiveHeight: true,
           lazyLoad: 'ondemand'
         });
       }

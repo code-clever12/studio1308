@@ -2554,6 +2554,12 @@
       position: relative;
     }
 
+    /* Centre the photos instead of measuring each one: adaptiveHeight collapsed lazy images */
+    .gallery-lightbox-slider .slick-track {
+      display: flex;
+      align-items: center;
+    }
+
     .gallery-lightbox-slider .g-slide {
       padding: 0 6px;
     }
@@ -3669,7 +3675,6 @@
           dots: false,
           infinite: true,
           speed: 400,
-          adaptiveHeight: true,
           lazyLoad: 'ondemand'
         });
       }
