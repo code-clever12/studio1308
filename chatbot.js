@@ -348,7 +348,7 @@
       {
         keywords: ['hour', 'hours', 'open', 'close', 'closing', 'time'],
         question: 'What are your hours?',
-        answer: "We're open Mon-Fri 10 AM-6 PM, Sat 9 AM-3 PM, and Sunday by appointment only."
+        answer: "We're open Mon-Fri 10 AM-6 PM, Sat 9 AM-4 PM, and Sun 8 AM-3 PM."
       },
       {
         keywords: ['park', 'parking', 'location', 'address', 'where', 'directions'],

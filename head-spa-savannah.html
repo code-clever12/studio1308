@@ -89,7 +89,8 @@
     },
     "openingHoursSpecification": [
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "18:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "15:00" }
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "16:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "15:00" }
     ],
     "aggregateRating": {
       "@type": "AggregateRating",
@@ -103,7 +104,8 @@
     },
     "makesOffer": [
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aphrodite Head Spa" }, "priceCurrency": "USD", "price": "229" },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Luxe Head Spa" }, "priceCurrency": "USD", "price": "229" }
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Classic Head Spa" }, "priceCurrency": "USD", "price": "129" },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Luxury Head Spa" }, "priceCurrency": "USD", "price": "250" }
     ]
   }
   </script>
@@ -124,7 +126,7 @@
       {
         "@type": "Question",
         "name": "What's included in the Aphrodite Head Spa?",
-        "acceptedAnswer": { "@type": "Answer", "text": "The Aphrodite Head Spa is a holistic scalp ritual: a deep cleanse, nourishing scalp treatment, and a relaxing therapeutic massage. It's priced from $229 — we'll confirm exact pricing for any add-ons at booking." }
+        "acceptedAnswer": { "@type": "Answer", "text": "The Aphrodite Head Spa is a holistic scalp ritual: a deep cleanse, nourishing scalp treatment, and a relaxing therapeutic massage. It's currently $229 as a holiday special. We also offer a Classic Head Spa for $129 and a Luxury Head Spa for $250." }
       },
       {
         "@type": "Question",
@@ -2721,8 +2723,7 @@
           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
           <circle cx="12" cy="10" r="3" />
         </svg>
-        <span class="loc-text">1308 Martin Luther King Jr Blvd, Savannah, GA &nbsp;·&nbsp; Mon-Fri 10 AM-6 PM | Sat 9
-          AM-3 PM | Sun By Appointment Only</span>
+        <span class="loc-text">1308 Martin Luther King Jr Blvd, Savannah, GA &nbsp;·&nbsp; Mon-Fri 10 AM-6 PM | Sat 9 AM-4 PM | Sun 8 AM-3 PM</span>
       </div>
 
       <div class="hero-parking-badge">
@@ -2837,7 +2838,7 @@
       </div>
 
       <div class="service-grid"
-        style="grid-template-columns:repeat(auto-fit,minmax(280px,360px));justify-content:center;max-width:780px;margin:0 auto;">
+        style="grid-template-columns:repeat(auto-fit,minmax(280px,340px));justify-content:center;max-width:1140px;margin:0 auto;">
         <div class="svc-card r d1">
           <div class="svc-img"><img src="img/opt/aphrodite_head_spa.webp" width="534" height="676" decoding="async"
               alt="Aphrodite Head Spa at Studio 1308 hair salon Savannah GA" loading="lazy"></div>
@@ -2846,22 +2847,32 @@
             <p>Our signature holistic scalp ritual — deep cleanse, nourishment, and therapeutic massage. Relax your
               mind, revive your hair. Pure, uninterrupted bliss.</p>
             <div class="svc-foot">
-              <div class="svc-price"><span class="pfrom">from </span>$229</div>
-              <span class="svc-badge">Featured</span>
+              <div class="svc-price">$229</div>
+              <span class="svc-badge">Holiday Special</span>
             </div>
           </div>
           <a href="#book-widget" class="svc-book popup_btn">Book This →</a>
         </div>
 
         <div class="svc-card r d2">
-          <div class="svc-img"><img src="img/opt/1492106087827.webp" width="402" height="551" decoding="async" alt="Luxe Head Spa at Studio 1308 hair salon Savannah"
-              loading="lazy"></div>
+          <div class="svc-img"><img src="img/opt/head_spa_scalp_massage.webp" width="534" height="676" decoding="async" alt="Classic Head Spa at Studio 1308 Savannah GA" loading="lazy"></div>
           <div class="svc-body">
-            <h3>Luxe Head Spa</h3>
-            <p>Our elevated head spa tier. Ask your stylist about current add-ons and enhancements to build the ritual
-              that's right for you.</p>
+            <h3>Classic Head Spa</h3>
+            <p>A thorough scalp cleanse and exfoliation, a soothing head massage with specialized tools, a tailored shampoo treatment and a professional blow dry.</p>
             <div class="svc-foot">
-              <div class="svc-price"><span class="pfrom">from </span>$229</div>
+              <div class="svc-price">$129</div>
+            </div>
+          </div>
+          <a href="#book-widget" class="svc-book popup_btn">Book This →</a>
+        </div>
+
+        <div class="svc-card r d3">
+          <div class="svc-img"><img src="img/opt/aphrodite_head_spa.webp" width="534" height="676" decoding="async" alt="Luxury Head Spa at Studio 1308 Savannah GA" loading="lazy"></div>
+          <div class="svc-body">
+            <h3>Luxury Head Spa</h3>
+            <p>Our herbal ritual with AI scalp analysis, custom facial, herbal steam, Korean herbal shampoo, face and hand massage, sound bath and blow dry.</p>
+            <div class="svc-foot">
+              <div class="svc-price">$250</div>
             </div>
           </div>
           <a href="#book-widget" class="svc-book popup_btn">Book This →</a>
@@ -3087,8 +3098,7 @@
           <button class="faq-q">What's included in the Aphrodite Head Spa?</button>
           <div class="faq-a">
             <p>The Aphrodite Head Spa is a holistic scalp ritual: a deep cleanse, nourishing scalp treatment, and a
-              relaxing therapeutic massage. It's priced from $229 — we'll confirm exact pricing for any add-ons at
-              booking.</p>
+              relaxing therapeutic massage. It's currently $229 as a holiday special. We also offer a Classic Head Spa for $129 and a Luxury Head Spa for $250.</p>
           </div>
         </div>
         <div class="faq-item">
@@ -3196,8 +3206,7 @@
           <p>1308 Martin Luther King Jr Blvd</p>
           <p>Savannah, GA 31415</p>
           <p>&nbsp;</p>
-          <p><strong style="color:rgba(250,246,240,.75);">Hours:</strong> Mon-Fri 10 AM-6 PM | Sat 9 AM-3 PM | Sun By
-            Appointment Only</p>
+          <p><strong style="color:rgba(250,246,240,.75);">Hours:</strong> Mon-Fri 10 AM-6 PM | Sat 9 AM-4 PM | Sun 8 AM-3 PM</p>
           <a href="https://maps.google.com/?q=1308+Martin+Luther+King+Jr+Blvd+Savannah+GA" target="_blank"
             style="color:var(--champagne-light); margin-top:.5rem;">Get Directions →</a>
         </div>
