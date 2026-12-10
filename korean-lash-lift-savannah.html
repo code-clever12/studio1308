@@ -1193,6 +1193,27 @@
       }
     }
 
+    /* Square before/after photos: never crop them, the labels sit in the corners */
+    .gallery-grid.gallery-ba {
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: auto;
+      margin-bottom: .8rem;
+    }
+
+    .gallery-ba .g-item {
+      aspect-ratio: 1 / 1;
+    }
+
+    .gallery-ba .g-item:hover img {
+      transform: none;
+    }
+
+    @media (max-width: 980px) {
+      .gallery-grid.gallery-ba {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
     /* =============================================
        GALLERY — SHOW MORE REVEAL
     ============================================= */
@@ -2959,6 +2980,29 @@
         <p>Natural lashes, lifted and tinted at Studio 1308. Tap any photo to see it larger.</p>
       </div>
 
+      <div class="gallery-grid gallery-ba r">
+        <div class="g-item r d1">
+          <img src="img/opt/gallery/lashes/BeforeAfter1-600.jpg" data-full="img/opt/gallery/lashes/BeforeAfter1-full.jpg" width="600" height="600"
+            decoding="async" alt="Close-up of one eye before and after a Korean lash lift & tint at Studio 1308 Savannah GA" loading="lazy">
+          <div class="g-cap"><span>Lash Lift &amp; Tint · $125</span></div>
+        </div>
+        <div class="g-item r d2">
+          <img src="img/opt/gallery/lashes/BeforeAfter2-600.jpg" data-full="img/opt/gallery/lashes/BeforeAfter2-full.jpg" width="600" height="600"
+            decoding="async" alt="Woman before and after a Korean lash lift & tint at Studio 1308 Savannah GA" loading="lazy">
+          <div class="g-cap"><span>Lash Lift &amp; Tint · $125</span></div>
+        </div>
+        <div class="g-item r d3">
+          <img src="img/opt/gallery/lashes/BeforeAfter3-600.jpg" data-full="img/opt/gallery/lashes/BeforeAfter3-full.jpg" width="600" height="600"
+            decoding="async" alt="Man before and after a Korean lash lift & tint at Studio 1308 Savannah GA" loading="lazy">
+          <div class="g-cap"><span>Lash Lift &amp; Tint · $125</span></div>
+        </div>
+        <div class="g-item r d4">
+          <img src="img/opt/gallery/lashes/BeforeAfter4-600.jpg" data-full="img/opt/gallery/lashes/BeforeAfter4-full.jpg" width="600" height="600"
+            decoding="async" alt="Side view of one eye before and after a Korean lash lift & tint at Studio 1308 Savannah GA" loading="lazy">
+          <div class="g-cap"><span>Lash Lift &amp; Tint · $125</span></div>
+        </div>
+      </div>
+
       <div class="gallery-grid gallery-quad r">
         <div class="g-item r d1">
           <img src="img/opt/gallery/lashes/ClassicLashLift-600.webp" data-full="img/opt/gallery/lashes/ClassicLashLift-full.webp" width="520" height="520"
@@ -3749,6 +3793,9 @@
           var alt = ($img.attr('alt') || '').replace(/"/g, '&quot;');
           $slider.append('<div class="g-slide"><img data-lazy="' + src + '" alt="' + alt + '"></div>');
         });
+
+        // The slide height is measured before the lazy image arrives, so measure again once it has.
+        $slider.on('lazyLoaded', function () { $slider.slick('setPosition'); });
 
         $slider.slick({
           arrows: true,
